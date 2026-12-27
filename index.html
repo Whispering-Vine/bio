@@ -445,18 +445,13 @@
                 </div>
             </div>
         </div>
-        <!-- Newsletter Sign-Up Form -->
+        <!-- Newsletter signup -->
         <div class="newsletter-container">
-            <form id="newsletter-form" action="https://whisperingvinewine.us22.list-manage.com/subscribe/post?u=841ac5f1d95f2aff901de9613&amp;id=bea241e703" method="POST" class="newsletter-form">
-                <input type="hidden" name="id" value="bea241e703">
-                <input type="hidden" name="u" value="841ac5f1d95f2aff901de9613">
-                <div class="newsletter-icon">
-                    <img src="img/email.svg" alt="Email icon">
-                </div>
-                <input type="email" name="MERGE0" placeholder="Sign up for exclusive deals!" aria-label="Newsletter Email" required class="newsletter-input">
-                <button type="submit" class="newsletter-button" aria-label="Sign up for newsletter">→</button>
-            </form>
-            <div class="subscription-message">Thanks for Subscribing!</div>
+            <a class="newsletter-form" href="https://www.whisperingvinewine.com/newsletter" style="text-decoration:none;outline-offset:-3px">
+            <span class="newsletter-icon"><img src="img/email.svg" alt=""></span>
+            <span class="newsletter-input">Join our email list</span>
+            <span class="newsletter-button" aria-hidden="true">→</span>
+          </a>
         </div>
     </div>
 
@@ -479,54 +474,6 @@
         function toggleDropdown(container) {
             container.classList.toggle('active');
         }
-
-        const newsletterInput = document.querySelector('.newsletter-input');
-        const newsletterContainer = document.querySelector('.newsletter-container');
-
-        newsletterInput.addEventListener('focus', function() {
-            this.placeholder = 'Enter your email';
-            newsletterContainer.classList.add('focused');
-        });
-
-        newsletterInput.addEventListener('blur', function() {
-            this.placeholder = 'Sign up for exclusive deals!';
-            newsletterContainer.classList.remove('focused');
-        });
-
-        // Updated function for handling the newsletter form submission
-        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
-            e.preventDefault(); // Prevent the form from submitting normally
-
-            var form = this;
-            var url = form.action;
-            var formData = new FormData(form);
-            var container = form.closest('.newsletter-container');
-            var message = container.querySelector('.subscription-message');
-
-            fetch(url, {
-                method: 'POST',
-                body: formData,
-                mode: 'no-cors' // This is necessary for cross-origin requests to Mailchimp
-            })
-            .then(response => {
-                // Since we're using 'no-cors', we can't access the response content
-                // We'll just assume it was successful
-                form.style.display = 'none';
-                message.classList.add('show');
-                
-                setTimeout(() => {
-                    message.classList.remove('show');
-                    setTimeout(() => {
-                        form.style.display = 'flex';
-                        form.reset(); // Clear the form
-                    }, 300); // Wait for fade out animation to complete
-                }, 3000); // Show message for 3 seconds
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('There was an error. Please try again later.');
-            });
-        });
 
         const EVENTS_JSON_PATH = "https://cal.wvwine.co/events.json";
         const EVENTS_QUERY_LIMIT = 5;
