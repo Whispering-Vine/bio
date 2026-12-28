@@ -447,7 +447,7 @@
         </div>
         <!-- Newsletter Sign-Up Form -->
         <div class="newsletter-container">
-            <form id="newsletter-form" action="https://whisperingvinewine.us22.list-manage.com/subscribe/post?u=841ac5f1d95f2aff901de9613&amp;id=bea241e703" method="POST" class="newsletter-form">
+            <form id="newsletter-form" action="https://www.whisperingvinewine.com/api/newsletter/signup" method="POST" class="newsletter-form">
                 <input type="hidden" name="id" value="bea241e703">
                 <input type="hidden" name="u" value="841ac5f1d95f2aff901de9613">
                 <div class="newsletter-icon">
@@ -499,18 +499,17 @@
 
             var form = this;
             var url = form.action;
-            var formData = new FormData(form);
+            var formData = new URLSearchParams({ email: form.elements.MERGE0.value.trim(), source: 'bio-page' });
             var container = form.closest('.newsletter-container');
             var message = container.querySelector('.subscription-message');
 
             fetch(url, {
                 method: 'POST',
                 body: formData,
-                mode: 'no-cors' // This is necessary for cross-origin requests to Mailchimp
+                credentials: 'omit'
             })
             .then(response => {
-                // Since we're using 'no-cors', we can't access the response content
-                // We'll just assume it was successful
+                if (!response.ok) throw new Error('Newsletter signup failed');
                 form.style.display = 'none';
                 message.classList.add('show');
                 
